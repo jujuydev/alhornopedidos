@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta (dark mode) — marketplace "AL HORNO CON EL SISTEMA".
+     Ver docs/arqui/frontend/marketplace-design-system.md. */
+  --color-pizarra: #121212; /* --bg-primary */
+  --color-carbon: #1c1c1e; /* --bg-surface */
+  --color-concreto: #2b2b2b; /* --bg-elevated */
+  --color-tiza: #f2efe9; /* --text-primary */
+  --color-ceniza: #a3a09a; /* --text-secondary */
+  --color-revolucion: #c82828; /* --accent-primary */
+  --color-brasa: #a31d1d; /* --accent-hover */
+
+  /* Tipografía. */
+  --font-display: "Archivo Black", "Anton", "Impact", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", "JetBrains Mono", ui-monospace, "Courier New", monospace;
+}
+
+@layer base {
+  html {
+    @apply bg-pizarra font-mono text-tiza antialiased;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+  ::selection {
+    background-color: var(--color-revolucion);
+    color: var(--color-tiza);
+  }
+}
+
+/* Esquinas cortadas a 45° (chamfer): corta arriba-izquierda y abajo-derecha. */
+@utility chamfer-sm {
+  clip-path: polygon(
+    0.75rem 0,
+    100% 0,
+    100% calc(100% - 0.75rem),
+    calc(100% - 0.75rem) 100%,
+    0 100%,
+    0 0.75rem
+  );
+}
+
+/* Barras diagonales de precaución a 45° en rojo revolución. */
+@utility stripes-revolucion {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-revolucion) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+/* Textura de ruido sutil (grunge) sobre el fondo. Opacidad baja para no afectar lectura. */
+@utility bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
