@@ -1,7 +1,6 @@
 # Al Horno con el Sistema — Marketplace estático (GitHub Pages)
 
-Réplica estática del marketplace público para publicar en **GitHub Pages**. No
-consume ninguna API: los datos del catálogo viven en un JSON versionado y las
+No consume APIs: los datos del catálogo viven en un JSON versionado y las
 imágenes en una carpeta de assets. Sin URLs de backend, sin lógica sensible.
 
 ## Cómo funciona
@@ -14,8 +13,6 @@ imágenes en una carpeta de assets. Sin URLs de backend, sin lógica sensible.
   - `adapters/static/` — adaptador que lee el JSON estático y lo mapea al dominio.
   - `infrastructure/` — DI, router y configuración estática del sitio.
   - `ui/` — componentes y páginas.
-- El adaptador anterior (`adapters/http/`) fue eliminado: era el que hablaba con
-  el BFF. No queda ninguna URL de la API.
 
 ## Estructura de datos y assets
 
@@ -49,7 +46,7 @@ No hace falta tocar código para cambiar precios o textos.
 Los IDs internos del sistema de origen fueron reemplazados por slugs locales
 legibles (`prod-pan-dulce`, `var-pastafrola-chica-12`, etc.) para no exponer los
 identificadores reales. Si regenerás el catálogo desde el sistema paralelo, volvé
-a aplicar la convención documentada en [`docs/REPLICA.md`](docs/REPLICA.md).
+a aplicar la convención documentada.
 
 ## Agregar una imagen
 
@@ -61,26 +58,6 @@ a aplicar la convención documentada en [`docs/REPLICA.md`](docs/REPLICA.md).
 3. Si queda en `null`, se muestra el placeholder con el `sku`.
 
 Más detalle en [`public/assets/README.md`](public/assets/README.md).
-
-## Configurar GitHub Pages (pasos manuales, una sola vez)
-
-1. Subí el repo a GitHub (ver abajo).
-2. En el repo: **Settings → Pages → Build and deployment → Source = GitHub Actions**.
-3. Ya está: cada push a `main` ejecuta `.github/workflows/deploy.yml`, que hace
-   `npm ci`, `npm run build` y publica `dist/`.
-4. La URL quedará en `https://<usuario>.github.io/alhornoconelsistema/`.
-
-> Si algún día usás un dominio propio en la raíz, cambiá `base` en `vite.config.ts`
-> de `'/alhornoconelsistema/'` a `'/'`.
-
-## Subir (push) la réplica
-
-```bash
-cd /home/emi/Documentos/alhornoconelsistema-git/alhornoconelsistema
-git add -A
-git commit -m "feat: réplica estática del marketplace para GitHub Pages"
-git push -u origin main
-```
 
 ## Desarrollo local
 
