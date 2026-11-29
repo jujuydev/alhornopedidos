@@ -75,7 +75,20 @@ export function CheckoutForm({ items, total }: CheckoutFormProps) {
   const telegramUrl = complete ? buildTelegramUrl(TELEGRAM_HANDLE) : undefined
 
   const copyToClipboard = () => {
-    void navigator.clipboard?.writeText(message).catch(() => {})
+    const textarea = document.createElement('textarea')
+    textarea.value = message
+    textarea.setAttribute('readonly', '')
+    textarea.style.position = 'fixed'
+    textarea.style.opacity = '0'
+    document.body.appendChild(textarea)
+    textarea.select()
+    textarea.setSelectionRange(0, textarea.value.length)
+    try {
+      document.execCommand('copy')
+    } catch {
+      void navigator.clipboard?.writeText(message).catch(() => {})
+    }
+    document.body.removeChild(textarea)
   }
 
   return (

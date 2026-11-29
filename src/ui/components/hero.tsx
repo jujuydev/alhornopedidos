@@ -42,7 +42,7 @@ export function Hero() {
 
         {/* Fotografía de producto (promo). */}
         <div className="relative">
-          <div className="chamfer-sm aspect-[4/3] overflow-hidden border border-concreto bg-carbon bg-noise">
+          <div className="chamfer-sm aspect-[4/5] overflow-hidden border border-concreto bg-carbon bg-noise">
             <img
               src={`${import.meta.env.BASE_URL}assets/promo_preventa_pan_sin_url_MDC-clened.jpg`}
               alt="Promo preventa pan dulce"

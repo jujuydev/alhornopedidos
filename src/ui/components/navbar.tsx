@@ -18,8 +18,8 @@ export function Navbar() {
     <header className="sticky top-0 z-10 border-b border-concreto bg-pizarra">
       <Container as="nav" className="flex items-center justify-between gap-6 py-3">
         <Link to="/" className="flex shrink-0 items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white p-1">
-            <img src={`${import.meta.env.BASE_URL}logo.jpg`} alt="Al Horno con el Sistema" className="h-full w-full object-contain" />
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center">
+            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Al Horno con el Sistema" className="h-full w-full object-contain" />
           </span>
           <span className="font-display text-base uppercase leading-[0.9] tracking-normal">
             Al Horno
