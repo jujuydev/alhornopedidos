@@ -40,10 +40,14 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Fotografía de producto (placeholder de alto contraste, hasta tener el set real). */}
+        {/* Fotografía de producto (promo). */}
         <div className="relative">
-          <div className="chamfer-sm flex aspect-[4/3] items-center justify-center border border-concreto bg-carbon bg-noise">
-            <span className="font-display text-6xl uppercase text-tiza/15">AL HORNO_</span>
+          <div className="chamfer-sm aspect-[4/3] overflow-hidden border border-concreto bg-carbon bg-noise">
+            <img
+              src={`${import.meta.env.BASE_URL}assets/promo_preventa_pan_sin_url_MDC-clened.jpg`}
+              alt="Promo preventa pan dulce"
+              className="h-full w-full object-cover"
+            />
           </div>
         </div>
       </Container>

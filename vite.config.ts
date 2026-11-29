@@ -5,9 +5,9 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // GitHub Pages project site: https://<usuario>.github.io/alhornoconelsistema/
+  // GitHub Pages project site: https://jujuydev.github.io/alhornopedidos/
   // Cambiá esta base a '/' si algún día usás un dominio propio en la raíz.
-  base: '/alhornoconelsistema/',
+  base: '/alhornopedidos/',
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
