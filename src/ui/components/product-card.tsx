@@ -23,6 +23,9 @@ export function ProductCard({ product }: { product: Product }) {
           className="relative block aspect-[4/3] overflow-hidden bg-concreto bg-noise"
           aria-label={product.name}
         >
+          <span className="absolute left-0 top-0 z-10 bg-revolucion px-2 py-1 font-mono text-xs font-bold uppercase text-tiza">
+            {product.sku}
+          </span>
           {product.image ? (
             <img
               src={`${import.meta.env.BASE_URL}${product.image}`}
@@ -30,7 +33,10 @@ export function ProductCard({ product }: { product: Product }) {
               className="h-full w-full object-cover"
             />
           ) : (
-            <div className="h-full w-full" />
+            <div className="flex h-full items-center justify-center">
+              {/* Placeholder de imagen hasta tener el set fotográfico. */}
+              <span className="font-display text-3xl uppercase text-tiza/15">{product.sku}</span>
+            </div>
           )}
         </Link>
 
