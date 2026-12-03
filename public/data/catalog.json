@@ -50,7 +50,7 @@
         "section_position": 0,
         "section_product_position": 0,
         "is_own": true,
-        "image": "assets/pan_dulce_navidad.jpg"
+        "image": "assets/pan_mediano.jpg"
       },
       {
         "product_id": "prod-pan-dulce",
@@ -72,7 +72,7 @@
         "section_position": 0,
         "section_product_position": 0,
         "is_own": true,
-        "image": "assets/pan_dulce_navidad.jpg"
+        "image": "assets/pan_grande.jpg"
       },
       {
         "product_id": "prod-pastafrola",
@@ -160,7 +160,7 @@
         "section_position": 0,
         "section_product_position": 1,
         "is_own": true,
-        "image": "assets/pastafrola.jpg"
+        "image": "assets/Pasta_frola.jpg"
       },
       {
         "product_id": "prod-galletas-cookie-ny",
@@ -182,7 +182,29 @@
         "section_position": 0,
         "section_product_position": 2,
         "is_own": true,
-        "image": "assets/cookies_NY.jpg"
+        "image": "assets/cookie_NY_Grande.jpg"
+      },
+      {
+        "product_id": "prod-galletas-cookie-ny",
+        "name": "Galletas - Mini Cookie NY",
+        "description": "Galletitas dulces con chips de chocolate.",
+        "base_uom_code": "unit",
+        "category_id": null,
+        "category_name": null,
+        "variant_id": "var-galletas-cookie-ny-mini",
+        "sku": "galletas-cookie-ny-mini-kjbpxd",
+        "variant_name": "Mini",
+        "seller_id": "seller-al-horno-con-el-sistema",
+        "seller_name": "Al Horno con el Sistema",
+        "sale_price": "1700.0000",
+        "sale_currency": "ARS",
+        "list_price": null,
+        "is_promo": false,
+        "section_name": "Dulces",
+        "section_position": 0,
+        "section_product_position": 2,
+        "is_own": true,
+        "image": "assets/galletitas_mini.jpg"
       }
     ],
     "page": 1,
