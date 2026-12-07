@@ -44,7 +44,7 @@ export function Hero() {
         <div className="relative">
           <div className="chamfer-sm aspect-[4/5] overflow-hidden border border-concreto bg-carbon bg-noise">
             <img
-              src={`${import.meta.env.BASE_URL}assets/promo_preventa_pan_sin_url_MDC-clened.jpg`}
+              src={`${import.meta.env.BASE_URL}assets/promo_preventa_pan_sin_url.jpg`}
               alt="Promo preventa pan dulce"
               className="h-full w-full object-cover"
             />
