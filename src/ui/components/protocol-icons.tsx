@@ -1,8 +1,8 @@
 /**
  * Íconos geométricos del protocolo de pedido (4 pasos), versión detallada
  * para el stepper industrial. El trazo principal usa `currentColor` (se hereda
- * del color de texto del padre, ej. `text-tiza`); el acento rojo usa
- * `var(--color-revolucion)` para respetar la paleta cerrada del sistema de diseño.
+ * del color de texto del padre, ej. `text-texto-primario`); el acento rojo usa
+ * `var(--color-acento)` para respetar la paleta cerrada del sistema de diseño.
  */
 
 interface IconProps {
@@ -14,14 +14,14 @@ export function CursorSendIcon({ className = '' }: IconProps) {
   return (
     <svg width="48" height="48" viewBox="0 0 52 52" fill="none" className={className} aria-hidden="true">
       {/* Destellos de clic */}
-      <path d="M14 8L17 13" stroke="var(--color-revolucion)" strokeWidth="2.5" strokeLinecap="square" />
-      <path d="M8 15L13 17" stroke="var(--color-revolucion)" strokeWidth="2.5" strokeLinecap="square" />
-      <path d="M22 6V11" stroke="var(--color-revolucion)" strokeWidth="2.5" strokeLinecap="square" />
+      <path d="M14 8L17 13" stroke="var(--color-acento)" strokeWidth="2.5" strokeLinecap="square" />
+      <path d="M8 15L13 17" stroke="var(--color-acento)" strokeWidth="2.5" strokeLinecap="square" />
+      <path d="M22 6V11" stroke="var(--color-acento)" strokeWidth="2.5" strokeLinecap="square" />
       {/* Puntero geométrico */}
       <path
         d="M18 16L40 27L29 31L35 42L30 45L24 34L18 41V16Z"
         fill="currentColor"
-        stroke="var(--color-pizarra)"
+        stroke="var(--color-fondo)"
         strokeWidth="1.5"
       />
     </svg>
@@ -40,13 +40,13 @@ export function OvenIcon({ className = '' }: IconProps) {
       {/* Panel superior de control */}
       <path d="M8 16h36" stroke="currentColor" strokeWidth="2" />
       {/* Perillas */}
-      <circle cx="15" cy="12" r="1.6" fill="var(--color-revolucion)" />
+      <circle cx="15" cy="12" r="1.6" fill="var(--color-acento)" />
       <circle cx="21" cy="12" r="1.6" fill="currentColor" />
       <path d="M27 12h6" stroke="currentColor" strokeWidth="2" />
       {/* Puerta / visor */}
       <rect x="16" y="21" width="20" height="15" stroke="currentColor" strokeWidth="2" />
       {/* Llama geométrica central */}
-      <path d="M26 24l4.5 6-4.5 4.5-4.5-4.5 4.5-6Z" stroke="var(--color-revolucion)" strokeWidth="2" />
+      <path d="M26 24l4.5 6-4.5 4.5-4.5-4.5 4.5-6Z" stroke="var(--color-acento)" strokeWidth="2" />
     </svg>
   )
 }
@@ -63,9 +63,9 @@ export function TransferIcon({ className = '' }: IconProps) {
       <rect x="14" y="27" width="9" height="7" stroke="currentColor" strokeWidth="1.5" />
       <path d="M18.5 27v7" stroke="currentColor" strokeWidth="1.5" />
       {/* Indicador de transferencia (doble nodo rojo) */}
-      <circle cx="29" cy="30.5" r="2.2" fill="var(--color-revolucion)" />
-      <circle cx="36" cy="30.5" r="2.2" fill="var(--color-revolucion)" />
-      <path d="M31.2 30.5h2.6" stroke="var(--color-revolucion)" strokeWidth="1.5" />
+      <circle cx="29" cy="30.5" r="2.2" fill="var(--color-acento)" />
+      <circle cx="36" cy="30.5" r="2.2" fill="var(--color-acento)" />
+      <path d="M31.2 30.5h2.6" stroke="var(--color-acento)" strokeWidth="1.5" />
       {/* Línea de datos inferior */}
       <path d="M10 39h24" stroke="currentColor" strokeWidth="2" strokeDasharray="3 2" />
     </svg>
@@ -83,7 +83,7 @@ export function RadarDeliveryIcon({ className = '' }: IconProps) {
       {/* Ejes de mira */}
       <path d="M26 4v6M26 42v6M4 26h6M42 26h6" stroke="currentColor" strokeWidth="2" />
       {/* Punto exacto de entrega */}
-      <circle cx="26" cy="26" r="4" fill="var(--color-revolucion)" />
+      <circle cx="26" cy="26" r="4" fill="var(--color-acento)" />
     </svg>
   )
 }

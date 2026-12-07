@@ -3,8 +3,8 @@ import type { ComponentPropsWithoutRef } from 'react'
 type Variant = 'primary' | 'ghost'
 
 const VARIANT_CLASSES: Record<Variant, string> = {
-  primary: 'bg-revolucion text-tiza hover:bg-brasa',
-  ghost: 'border border-concreto text-tiza hover:border-revolucion hover:text-revolucion',
+  primary: 'bg-acento text-sobre-acento hover:bg-acento-hover',
+  ghost: 'border border-elevado text-texto-primario hover:border-acento hover:text-acento',
 }
 
 type ButtonProps = ComponentPropsWithoutRef<'button'> & {

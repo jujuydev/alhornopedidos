@@ -14,18 +14,20 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <ChamferFrame
-      borderClass="bg-concreto hover:bg-revolucion"
+      borderClass="bg-elevado hover:bg-acento"
       className="group transition-colors duration-150"
     >
       <article className="flex h-full flex-col">
         <Link
           to={`/products/${product.productId}`}
-          className="relative block aspect-[4/3] overflow-hidden bg-concreto bg-noise"
+          className="relative block aspect-[4/3] overflow-hidden bg-elevado bg-noise"
           aria-label={product.name}
         >
-          <span className="absolute left-0 top-0 z-10 bg-revolucion px-2 py-1 font-mono text-xs font-bold uppercase text-tiza">
+          {/* SKU oculto por pedido del cliente.
+          <span className="absolute left-0 top-0 z-10 bg-acento px-2 py-1 font-mono text-xs font-bold uppercase text-sobre-acento">
             {product.sku}
           </span>
+          */}
           {product.image ? (
             <img
               src={`${import.meta.env.BASE_URL}${product.image}`}
@@ -35,40 +37,42 @@ export function ProductCard({ product }: { product: Product }) {
           ) : (
             <div className="flex h-full items-center justify-center">
               {/* Placeholder de imagen hasta tener el set fotográfico. */}
-              <span className="font-display text-3xl uppercase text-tiza/15">{product.sku}</span>
+              {/* SKU oculto por pedido del cliente.
+              <span className="font-display text-3xl uppercase text-texto-primario/15">{product.sku}</span>
+              */}
             </div>
           )}
         </Link>
 
         <div className="flex flex-1 flex-col p-4">
-          <Link to={`/products/${product.productId}`} className="transition-colors hover:text-revolucion">
-            <h3 className="font-display text-lg uppercase leading-[1.05] tracking-normal text-tiza">
+          <Link to={`/products/${product.productId}`} className="transition-colors hover:text-acento">
+            <h3 className="font-display text-lg uppercase leading-[1.05] tracking-normal text-texto-primario">
               {product.name}
             </h3>
           </Link>
           {product.variantName && (
-            <p className="mt-1 font-mono text-xs uppercase text-ceniza">
+            <p className="mt-1 font-mono text-xs uppercase text-texto-secundario">
               // {product.variantName}
             </p>
           )}
-          <p className="mt-2 flex-1 font-mono text-[13px] leading-relaxed text-ceniza">
+          <p className="mt-2 flex-1 font-mono text-sm leading-relaxed text-texto-secundario">
             {product.description}
           </p>
 
-          <div className="mt-4 border-t border-dashed border-concreto pt-3">
+          <div className="mt-4 border-t border-dashed border-elevado pt-3">
             {product.isPromo && (
-              <span className="mb-2 inline-block bg-revolucion px-2 py-1 font-display text-xs font-bold uppercase text-tiza">
+              <span className="mb-2 inline-block bg-acento px-2 py-1 font-display text-xs font-bold uppercase text-sobre-acento">
                 SUPER PROMO
               </span>
             )}
             <div className="flex items-center justify-between">
               <div className="flex flex-col">
                 {product.isPromo && product.listPrice && (
-                  <span className="font-mono text-sm text-ceniza line-through">
+                  <span className="font-mono text-sm text-texto-secundario line-through">
                     {formatPrice(product.listPrice)}
                   </span>
                 )}
-                <span className="font-mono text-lg font-bold text-tiza">
+                <span className="font-mono text-lg font-bold text-texto-primario">
                   {formatPrice(product.salePrice)}
                 </span>
               </div>
@@ -85,7 +89,7 @@ export function ProductCard({ product }: { product: Product }) {
                     saleCurrency: product.saleCurrency,
                   })
                 }
-                className="font-mono text-sm font-bold uppercase text-revolucion transition-colors hover:text-brasa"
+                className="font-mono text-sm font-bold uppercase text-acento transition-colors hover:text-acento-hover"
               >
                 + AGREGAR
               </button>

@@ -293,10 +293,10 @@
         "section_product_position": 2,
         "is_own": true,
         "image": "assets/cookies_packs.jpg"
-      },
+      }
     ],
     "page": 1,
     "page_size": 100,
-    "total": 8
+    "total": 13
   }
 }

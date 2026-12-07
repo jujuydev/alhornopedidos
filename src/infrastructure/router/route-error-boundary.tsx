@@ -9,8 +9,8 @@ export function RouteErrorBoundary() {
 
   return (
     <Container className="flex flex-col items-center gap-4 py-24 text-center">
-      <p className="font-mono text-4xl font-bold text-revolucion">ERROR</p>
-      <p className="font-mono text-sm text-ceniza">{message}</p>
+      <p className="font-mono text-4xl font-bold text-acento">ERROR</p>
+      <p className="font-mono text-sm text-texto-secundario">{message}</p>
     </Container>
   )
 }

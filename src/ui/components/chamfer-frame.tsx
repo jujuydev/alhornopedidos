@@ -10,12 +10,12 @@ type ChamferFrameProps = {
 /**
  * Contenedor con esquinas cortadas a 45° y borde fino de 1px, mediante el patrón
  * de dos capas (capa exterior = color de borde, capa interior = superficie).
- * El `borderClass` define el borde; para el hover se cambia (ej. `hover:bg-revolucion`).
+ * El `borderClass` define el borde; para el hover se cambia (ej. `hover:bg-acento`).
  */
-export function ChamferFrame({ children, className = '', borderClass = 'bg-concreto' }: ChamferFrameProps) {
+export function ChamferFrame({ children, className = '', borderClass = 'bg-elevado' }: ChamferFrameProps) {
   return (
     <div className={`chamfer-sm p-px ${borderClass} ${className}`}>
-      <div className="chamfer-sm h-full bg-carbon">{children}</div>
+      <div className="chamfer-sm h-full bg-superficie">{children}</div>
     </div>
   )
 }

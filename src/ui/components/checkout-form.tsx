@@ -10,7 +10,7 @@ import {
 import { TELEGRAM_HANDLE, WHATSAPP_NUMBER } from '../../infrastructure/config/site-config'
 
 const inputClass =
-  'w-full border border-concreto bg-carbon px-3 py-2 font-mono text-sm text-tiza placeholder:text-ceniza/70 focus:border-revolucion focus:outline-none'
+  'w-full border border-elevado bg-superficie px-3 py-2 font-mono text-sm text-texto-primario placeholder:text-texto-secundario/70 focus:border-acento focus:outline-none'
 
 const DELIVERY_OPTIONS: Array<[DeliveryMode, string]> = [
   ['retiro', 'Retiro en punto'],
@@ -92,14 +92,14 @@ export function CheckoutForm({ items, total }: CheckoutFormProps) {
   }
 
   return (
-    <div className="mt-8 border-t border-concreto pt-6">
-      <h2 className="font-display text-xl uppercase leading-none tracking-normal text-tiza">
+    <div className="mt-8 border-t border-elevado pt-6">
+      <h2 className="font-display text-xl uppercase leading-none tracking-normal text-texto-primario">
         // DATOS DE ENTREGA
       </h2>
 
       <div className="mt-5 space-y-5">
         <div>
-          <span className="font-mono text-xs uppercase text-ceniza">Modalidad</span>
+          <span className="font-mono text-xs uppercase text-texto-secundario">Modalidad</span>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {DELIVERY_OPTIONS.map(([value, label]) => (
               <button
@@ -109,8 +109,8 @@ export function CheckoutForm({ items, total }: CheckoutFormProps) {
                 aria-pressed={deliveryMode === value}
                 className={`border px-3 py-2 font-mono text-sm transition-colors ${
                   deliveryMode === value
-                    ? 'border-revolucion text-revolucion'
-                    : 'border-concreto text-tiza hover:border-revolucion'
+                    ? 'border-acento text-acento'
+                    : 'border-elevado text-texto-primario hover:border-acento'
                 }`}
               >
                 {label}
@@ -120,7 +120,7 @@ export function CheckoutForm({ items, total }: CheckoutFormProps) {
         </div>
 
         <div>
-          <label htmlFor="zona" className="font-mono text-xs uppercase text-ceniza">
+          <label htmlFor="zona" className="font-mono text-xs uppercase text-texto-secundario">
             Zona / Referencia
           </label>
           <input
@@ -134,7 +134,7 @@ export function CheckoutForm({ items, total }: CheckoutFormProps) {
         </div>
 
         <div>
-          <label htmlFor="dia" className="font-mono text-xs uppercase text-ceniza">
+          <label htmlFor="dia" className="font-mono text-xs uppercase text-texto-secundario">
             Día y franja deseada
           </label>
           <input
@@ -148,7 +148,7 @@ export function CheckoutForm({ items, total }: CheckoutFormProps) {
         </div>
 
         <div>
-          <span className="font-mono text-xs uppercase text-ceniza">Pago del saldo</span>
+          <span className="font-mono text-xs uppercase text-texto-secundario">Pago del saldo</span>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {PAYMENT_OPTIONS.map(([value, label]) => (
               <button
@@ -158,8 +158,8 @@ export function CheckoutForm({ items, total }: CheckoutFormProps) {
                 aria-pressed={payment === value}
                 className={`border px-3 py-2 font-mono text-sm transition-colors ${
                   payment === value
-                    ? 'border-revolucion text-revolucion'
-                    : 'border-concreto text-tiza hover:border-revolucion'
+                    ? 'border-acento text-acento'
+                    : 'border-elevado text-texto-primario hover:border-acento'
                 }`}
               >
                 {label}
@@ -169,7 +169,7 @@ export function CheckoutForm({ items, total }: CheckoutFormProps) {
         </div>
 
         <div>
-          <label htmlFor="notas" className="font-mono text-xs uppercase text-ceniza">
+          <label htmlFor="notas" className="font-mono text-xs uppercase text-texto-secundario">
             Notas extra
           </label>
           <textarea
@@ -190,8 +190,8 @@ export function CheckoutForm({ items, total }: CheckoutFormProps) {
           rel="noopener noreferrer"
           aria-disabled={!complete}
           onClick={() => complete && setSent(true)}
-          className={`bg-revolucion px-6 py-3 text-center font-mono text-sm font-bold uppercase tracking-wide text-tiza transition-colors duration-150 ${
-            complete ? 'hover:bg-brasa' : 'pointer-events-none opacity-40'
+          className={`bg-acento px-6 py-3 text-center font-mono text-sm font-bold uppercase tracking-wide text-sobre-acento transition-colors duration-150 ${
+            complete ? 'hover:bg-acento-hover' : 'pointer-events-none opacity-40'
           }`}
         >
           {'> ENVIAR POR WHATSAPP_'}
@@ -206,8 +206,8 @@ export function CheckoutForm({ items, total }: CheckoutFormProps) {
             copyToClipboard()
             setSent(true)
           }}
-          className={`border border-revolucion px-6 py-3 text-center font-mono text-sm font-bold uppercase tracking-wide text-revolucion transition-colors duration-150 ${
-            complete ? 'hover:bg-revolucion hover:text-tiza' : 'pointer-events-none opacity-40'
+          className={`border border-acento px-6 py-3 text-center font-mono text-sm font-bold uppercase tracking-wide text-acento transition-colors duration-150 ${
+            complete ? 'hover:bg-acento hover:text-sobre-acento' : 'pointer-events-none opacity-40'
           }`}
         >
           {'> ENVIAR POR TELEGRAM_'}
@@ -215,14 +215,14 @@ export function CheckoutForm({ items, total }: CheckoutFormProps) {
       </div>
 
       {sent && (
-        <p className="mt-4 font-mono text-sm text-ceniza">
+        <p className="mt-4 font-mono text-sm text-texto-secundario">
           // Pedido armado. El operador te va a confirmar cupo, horario y seña.
         </p>
       )}
 
       <Link
         to="/como-pedir"
-        className="mt-4 inline-block font-mono text-xs uppercase text-ceniza transition-colors hover:text-revolucion"
+        className="mt-4 inline-block font-mono text-xs uppercase text-texto-secundario transition-colors hover:text-acento"
       >
         {'// VER PROTOCOLO DE PEDIDO'}
       </Link>

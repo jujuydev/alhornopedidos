@@ -58,7 +58,7 @@ export function HomePage() {
             <section key={section} className="mt-10">
               <div className="flex items-center gap-3">
                 <DiagonalBars className="h-4 w-10" />
-                <h3 className="font-display text-2xl uppercase leading-none tracking-normal text-tiza">
+                <h3 className="font-display text-2xl uppercase leading-none tracking-normal text-texto-primario">
                   // {section}
                 </h3>
               </div>

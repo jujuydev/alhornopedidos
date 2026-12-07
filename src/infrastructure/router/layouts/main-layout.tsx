@@ -22,7 +22,7 @@ export function MainLayout() {
   }, [pathname, hash])
 
   return (
-    <div className="flex min-h-screen flex-col bg-pizarra">
+    <div className="flex min-h-screen flex-col bg-fondo">
       <Navbar />
       <main className="flex-1">
         <Outlet />

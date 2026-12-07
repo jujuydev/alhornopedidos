@@ -2,6 +2,27 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Aplica el tema antes del primer pintado para evitar un "flash" del color
+      // equivocado. Prioridad: override manual (localStorage) → tema del dispositivo.
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          document.documentElement.setAttribute('data-theme', theme)
+        } catch (e) {
+          document.documentElement.setAttribute(
+            'data-theme',
+            window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+          )
+        }
+      })()
+    </script>
     <link rel="icon" type="image/png" href="%BASE_URL%logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

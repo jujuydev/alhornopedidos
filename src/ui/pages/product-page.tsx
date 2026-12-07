@@ -14,7 +14,7 @@ export function ProductPage() {
 
   return (
     <Container as="section" className="py-12">
-      <Link to="/" className="font-mono text-sm text-ceniza transition-colors hover:text-revolucion">
+      <Link to="/" className="font-mono text-sm text-texto-secundario transition-colors hover:text-acento">
         {'<// VOLVER AL CATÁLOGO'}
       </Link>
 
@@ -33,41 +33,41 @@ export function ProductPage() {
         <>
           <div className="mt-6 flex items-center gap-3">
             <DiagonalBars className="h-5 w-14" />
-            <h1 className="font-display text-4xl uppercase leading-none tracking-normal text-tiza md:text-5xl">
+            <h1 className="font-display text-4xl uppercase leading-none tracking-normal text-texto-primario md:text-5xl">
               {product.name}
             </h1>
           </div>
           {product.categoryName && (
-            <p className="mt-3 font-mono text-sm uppercase text-ceniza">// {product.categoryName}</p>
+            <p className="mt-3 font-mono text-sm uppercase text-texto-secundario">// {product.categoryName}</p>
           )}
           {product.description && (
-            <p className="mt-6 max-w-2xl font-mono text-sm leading-relaxed text-ceniza">
+            <p className="mt-6 max-w-2xl font-mono text-sm leading-relaxed text-texto-secundario">
               {product.description}
             </p>
           )}
 
           <div className="mt-10 flex items-center gap-3">
             <DiagonalBars className="h-4 w-10" />
-            <h2 className="font-display text-2xl uppercase leading-none tracking-normal text-tiza">
+            <h2 className="font-display text-2xl uppercase leading-none tracking-normal text-texto-primario">
               // COMERCIOS
             </h2>
           </div>
 
           {product.offers.length === 0 ? (
-            <p className="mt-4 font-mono text-sm text-ceniza">{'> Sin ofertas disponibles.'}</p>
+            <p className="mt-4 font-mono text-sm text-texto-secundario">{'> Sin ofertas disponibles.'}</p>
           ) : (
             <ul className="mt-4 space-y-3">
               {product.offers.map((offer) => (
                 <li
                   key={offer.companyId}
-                  className="flex items-center justify-between gap-4 border border-concreto bg-carbon px-4 py-3"
+                  className="flex items-center justify-between gap-4 border border-elevado bg-superficie px-4 py-3"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-mono text-sm font-bold text-tiza">
+                    <p className="truncate font-mono text-sm font-bold text-texto-primario">
                       {offer.sellerName ?? 'Comercio'}
                     </p>
                     {offer.variantName && (
-                      <p className="mt-0.5 truncate font-mono text-xs text-ceniza">
+                      <p className="mt-0.5 truncate font-mono text-xs text-texto-secundario">
                         {offer.variantName}
                       </p>
                     )}
@@ -77,17 +77,17 @@ export function ProductPage() {
                       <>
                         <div className="flex flex-col items-end">
                           {offer.isPromo && offer.listPrice && (
-                            <span className="font-mono text-sm text-ceniza line-through">
+                            <span className="font-mono text-sm text-texto-secundario line-through">
                               {formatPrice(offer.listPrice)}
                             </span>
                           )}
                           <div className="flex items-center gap-2">
                             {offer.isPromo && (
-                              <span className="bg-revolucion px-1.5 py-0.5 font-display text-[10px] font-bold uppercase text-tiza">
+                              <span className="bg-acento px-1.5 py-0.5 font-display text-xs font-bold uppercase text-sobre-acento">
                                 SUPER PROMO
                               </span>
                             )}
-                            <span className="font-mono text-lg font-bold text-tiza">
+                            <span className="font-mono text-lg font-bold text-texto-primario">
                               {formatPrice(offer.salePrice)}
                             </span>
                           </div>
@@ -105,7 +105,7 @@ export function ProductPage() {
                               saleCurrency: offer.saleCurrency ?? 'ARS',
                             })
                           }
-                          className="font-mono text-sm font-bold uppercase text-revolucion transition-colors hover:text-brasa"
+                          className="font-mono text-sm font-bold uppercase text-acento transition-colors hover:text-acento-hover"
                         >
                           + AGREGAR
                         </button>

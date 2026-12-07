@@ -1,32 +1,83 @@
 @import "tailwindcss";
 
+/*
+ * Sistema de diseño — "AL HORNO CON EL SISTEMA".
+ *
+ * Tokens semánticos (roles): `fondo`, `superficie`, `elevado`, `texto-primario`,
+ * `texto-secundario`, `acento`, `acento-hover` y `sobre-acento`. Los valores
+ * reales viven en
+ * `--bg-*` y se intercambian por tema:
+ *   - claro por defecto (`:root`);
+ *   - oscuro con `data-theme="dark"` en `<html>`.
+ *
+ * La detección del tema del dispositivo y el override manual se resuelven en
+ * `index.html` (script anti-flash) y `src/ui/hooks/use-theme.ts`.
+ */
 @theme {
-  /* Paleta (dark mode) — marketplace "AL HORNO CON EL SISTEMA".
-     Ver docs/arqui/frontend/marketplace-design-system.md. */
-  --color-pizarra: #121212; /* --bg-primary */
-  --color-carbon: #1c1c1e; /* --bg-surface */
-  --color-concreto: #2b2b2b; /* --bg-elevated */
-  --color-tiza: #f2efe9; /* --text-primary */
-  --color-ceniza: #a3a09a; /* --text-secondary */
-  --color-revolucion: #c82828; /* --accent-primary */
-  --color-brasa: #a31d1d; /* --accent-hover */
+  --color-fondo: var(--bg-fondo);
+  --color-superficie: var(--bg-superficie);
+  --color-elevado: var(--bg-elevado);
+  --color-texto-primario: var(--bg-texto-primario);
+  --color-texto-secundario: var(--bg-texto-secundario);
+  --color-acento: var(--bg-acento);
+  --color-acento-hover: var(--bg-acento-hover);
+  --color-sobre-acento: var(--bg-sobre-acento);
 
-  /* Tipografía. */
+  /*
+   * Tipografía. Pisos elevados para legibilidad (accesibilidad): subimos los
+   * tamaños chicos respecto de los defaults de Tailwind para que en móvil el
+   * texto no quede menor a ~13px en ningún lado.
+   */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.625rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+
   --font-display: "Archivo Black", "Anton", "Impact", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Space Mono", "JetBrains Mono", ui-monospace, "Courier New", monospace;
 }
 
+/* Tema claro (por defecto). Paleta "papel de panadería". */
+:root {
+  color-scheme: light;
+  --bg-fondo: #efe6d4;
+  --bg-superficie: #ffffff;
+  --bg-elevado: #e4ddd1;
+  --bg-texto-primario: #1c1a17;
+  --bg-texto-secundario: #45413a;
+  --bg-acento: #c82828;
+  --bg-acento-hover: #a31d1d;
+  --bg-sobre-acento: #ffffff;
+}
+
+/* Tema oscuro (el original). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-fondo: #121212;
+  --bg-superficie: #1c1c1e;
+  --bg-elevado: #2b2b2b;
+  --bg-texto-primario: #f2efe9;
+  --bg-texto-secundario: #c9c5bd;
+  --bg-acento: #c82828;
+  --bg-acento-hover: #a31d1d;
+  --bg-sobre-acento: #ffffff;
+}
+
 @layer base {
   html {
-    @apply bg-pizarra font-mono text-tiza antialiased;
+    @apply bg-fondo font-mono text-texto-primario antialiased;
   }
   body {
     margin: 0;
     min-height: 100vh;
   }
   ::selection {
-    background-color: var(--color-revolucion);
-    color: var(--color-tiza);
+    background-color: var(--color-acento);
+    color: #ffffff;
   }
 }
 
@@ -42,11 +93,11 @@
   );
 }
 
-/* Barras diagonales de precaución a 45° en rojo revolución. */
-@utility stripes-revolucion {
+/* Barras diagonales de precaución a 45° en rojo acento. */
+@utility stripes-acento {
   background-image: repeating-linear-gradient(
     -45deg,
-    var(--color-revolucion) 0 10px,
+    var(--color-acento) 0 10px,
     transparent 10px 20px
   );
 }
