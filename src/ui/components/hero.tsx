@@ -1,6 +1,6 @@
-import { CircuitTrace } from './circuit-trace'
-import { DiagonalBars } from './diagonal-bars'
-import { Container } from './container'
+import { CircuitTrace } from "./circuit-trace";
+import { DiagonalBars } from "./diagonal-bars";
+import { Container } from "./container";
 
 /**
  * Banner principal: disposición en dos columnas asimétricas sobre fondo
@@ -8,14 +8,19 @@ import { Container } from './container'
  */
 export function Hero() {
   return (
-    <section id="inicio" className="relative overflow-hidden border-b border-elevado bg-fondo bg-noise">
+    <section
+      id="inicio"
+      className="relative overflow-hidden border-b border-elevado bg-fondo bg-noise"
+    >
       <CircuitTrace className="pointer-events-none absolute inset-0 h-full w-full opacity-40" />
 
       <Container className="relative grid gap-10 py-16 md:grid-cols-2 md:items-center md:py-24">
         <div>
           <div className="flex items-center gap-3">
             <DiagonalBars className="h-6 w-16" />
-            <span className="font-mono text-xs uppercase tracking-wide text-texto-secundario">// MARKETPLACE</span>
+            <span className="font-mono text-xs uppercase tracking-wide text-texto-secundario">
+              // MARKETPLACE
+            </span>
           </div>
 
           <h1 className="mt-4 font-display text-5xl uppercase leading-[0.95] tracking-normal text-texto-primario md:text-7xl">
@@ -27,7 +32,13 @@ export function Hero() {
           </div>
 
           <p className="mt-6 max-w-md font-mono text-sm leading-relaxed text-texto-secundario">
-            Elaboración artesanal. Pedidos por encargo. Consultá el menú y reservá por WhatsApp.
+            Elaboración artesanal. Pedidos por encargo. Consultá el menú y
+            reservá por WhatsApp.
+          </p>
+
+          <p className="mt-6 max-w-md font-mono text-sm leading-relaxed text-texto-secundario">
+            Los envios se realizan dentro del barrio Santa Rita y barrios
+            cercanos, consulta por tu zona.
           </p>
 
           <div className="mt-8">
@@ -35,7 +46,7 @@ export function Hero() {
               href="#catalogo"
               className="inline-block bg-acento px-6 py-3 font-mono text-sm font-bold uppercase tracking-wide text-sobre-acento transition-colors duration-150 hover:bg-acento-hover"
             >
-              {'> EXPLORAR MENÚ_'}
+              {"> EXPLORAR MENÚ_"}
             </a>
           </div>
         </div>
@@ -52,5 +63,5 @@ export function Hero() {
         </div>
       </Container>
     </section>
-  )
+  );
 }

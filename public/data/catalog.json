@@ -120,7 +120,7 @@
       },
       {
         "product_id": "prod-pastafrola",
-        "name": "Pastafrola",
+        "name": "Frola individual",
         "description": "Pastafrola con relleno de membrillo. [dam. 12 cm]. Contiene: 1 unidad.",
         "base_uom_code": "unit",
         "category_id": null,
@@ -186,8 +186,8 @@
       },
       {
         "product_id": "prod-galletas-cookie-ny",
-        "name": "Galletas - Cookie NY",
-        "description": "Galletitas dulces con chips de chocolate.",
+        "name": "Galletas - Cookie NY [1 un]",
+        "description": "Galletitas dulces con chips de chocolate. Contiene: 1 un.",
         "base_uom_code": "unit",
         "category_id": null,
         "category_name": null,
@@ -208,7 +208,7 @@
       },
       {
         "product_id": "prod-galletas-cookie-ny",
-        "name": "Galletitas con chips - Vainilla",
+        "name": "Galletitas de vainilla con chips [150 gr]",
         "description": "Galletitas dulces con chips de chocolate. Contiene: aprox. 150gr.",
         "base_uom_code": "unit",
         "category_id": null,
@@ -230,8 +230,8 @@
       },
       {
         "product_id": "prod-galletas-cookie-ny",
-        "name": "Galletitas con chips - Vainilla - Snack",
-        "description": "Galletitas dulces con chips de chocolate. Contiene: aprox. 65gr.",
+        "name": "Galletitas de vainilla con chips [75 gr]",
+        "description": "Galletitas dulces con chips de chocolate. Contiene: aprox. 75gr.",
         "base_uom_code": "unit",
         "category_id": null,
         "category_name": null,
@@ -252,7 +252,7 @@
       },
       {
         "product_id": "prod-galletas-cookie-ny",
-        "name": "Galletitas con chips - Chocolate",
+        "name": "Galletitas de chocolate con chips [150 gr]",
         "description": "Galletitas de chocolate con chips. Contiene: aprox. 150gr.",
         "base_uom_code": "unit",
         "category_id": null,
@@ -274,8 +274,8 @@
       },
       {
         "product_id": "prod-galletas-cookie-ny",
-        "name": "Galletitas con chips - Chocolate",
-        "description": "Galletitas de chocolate con chips. Contiene: aprox. 65gr.",
+        "name": "Galletitas de chocolate con chips [75 gr]",
+        "description": "Galletitas de chocolate con chips. Contiene: aprox. 75gr.",
         "base_uom_code": "unit",
         "category_id": null,
         "category_name": null,
